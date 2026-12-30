@@ -1,11 +1,17 @@
 # Android testing scripts for Windows
 
-These batch files use Android Debug Bridge (ADB) to collect evidence for bug reports. Install Android SDK Platform Tools, put adb on your PATH, enable USB debugging and authorize the computer on your test device. Run **adb devices** to confirm that one device is connected.
+I use these Windows scripts to record Android bugs and collect logs for bug reports.
+
+## Before you start
+
+1. Install Android SDK Platform Tools and add `adb` to your `PATH`.
+2. Enable USB debugging on your device. Connect it to your computer and approve the prompt on the device.
+3. Run `adb devices` and check that exactly one device is connected.
 
 ## Record a session
 
-Run [record.bat](record.bat) from a writable directory and reproduce the issue within 15 seconds. The script pulls a timestamped MP4 recording from the device and saves a Logcat snapshot as a text file. Logcat can include entries from before the recording. Review both files for private information before sharing them.
+Run [record.bat](record.bat) from a folder where you can save files and reproduce the issue within 15 seconds. The script copies the MP4 recording to your computer and saves the Logcat output in a text file. Logcat can include entries from before the recording. Review both files for private information before sharing them.
 
 ## Capture a Yanosik screenshot
 
-[yanosik_screenshot.bat](yanosik_screenshot.bat) launches the installed Yanosik app, waits eight seconds, swipes up and waits two more seconds before capturing a PNG. It copies the screenshot to the current directory. Adjust the swipe coordinates and delays if the device layout or loading time differs.
+[yanosik_screenshot.bat](yanosik_screenshot.bat) launches the installed Yanosik app, waits eight seconds, swipes up and waits two more seconds before capturing a PNG. It copies the screenshot to the current directory. If the screenshot shows the wrong part of the screen, try changing the swipe coordinates or wait times.
