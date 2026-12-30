@@ -1,27 +1,11 @@
-# 📱 ADB Utility Scripts
+# Android testing scripts for Windows
 
-Zbiór moich własnych skryptów ADB, które stworzyłem podczas testowania i automatyzacji na Androidzie. Ułatwiają codzienną pracę z urządzeniem mobilnym – od robienia zrzutów ekranu, po nagrywanie ekranu czy automatyczne interakcje z aplikacjami.
+These batch files use Android Debug Bridge (ADB) to collect evidence for bug reports. Install Android SDK Platform Tools, put adb on your PATH, enable USB debugging and authorize the computer on your test device. Run **adb devices** to confirm that one device is connected.
 
-## 📜 Skrypty
+## Record a session
 
-### `nagrywaj.bat`
-Automatyzuje proces:
+Run [record.bat](record.bat) from a writable directory and reproduce the issue within 15 seconds. The script pulls a timestamped MP4 recording from the device and saves a Logcat snapshot as a text file. Logcat can include entries from before the recording. Review both files for private information before sharing them.
 
-- Nagrywania 15-sekundowego wideo z ekranu urządzenia (`adb screenrecord`)
-- Pobierania nagrania na komputer
-- Zrzutu logów z `adb logcat`
+## Capture a Yanosik screenshot
 
-### `yanosik_screenshot.bat`
-Automatyzuje proces:
-
-- Uruchomienia aplikacji `pl.neptis.yanosik.mobi.android` za pomocą `adb monkey`
-- Przewinięcia ekranu w aplikacji
-- Wykonania zrzutu ekranu i zapisania go lokalnie
-
-
-## 🔧 Wymagania
-
-- ADB (Android Debug Bridge) zainstalowany w systemie
-- Podłączone i autoryzowane urządzenie z Androidem
-
-
+[yanosik_screenshot.bat](yanosik_screenshot.bat) launches the installed Yanosik app, waits eight seconds, swipes up and waits two more seconds before capturing a PNG. It copies the screenshot to the current directory. Adjust the swipe coordinates and delays if the device layout or loading time differs.
